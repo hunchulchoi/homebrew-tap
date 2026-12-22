@@ -1,9 +1,9 @@
 class LazyJanitor < Formula
   desc "TUI for tidying macOS Downloads, Trash, and installed apps"
   homepage "https://github.com/hunchulchoi/lazy-janitor"
-  url "https://github.com/hunchulchoi/lazy-janitor/archive/e6795f8d8604bafda6f56c07cae144d54638393f.tar.gz"
-  version "1.23.1"
-  sha256 "975a282a71352c11a73442ccacd0253377dbc123c3919e44d91da8bd2dbd5b9f"
+  url "https://github.com/hunchulchoi/lazy-janitor/archive/4cf2b8f32f9b7f94542b7504e184cdfffeaddad9.tar.gz"
+  version "1.25.0"
+  sha256 "380ad8f7a9ded7026cf2fb866a62edc4b79a0240cf6de3a06b1aeb63ab7e4c48"
   license "MIT"
 
   depends_on :macos
