@@ -1,9 +1,9 @@
 class LazyJanitor < Formula
   desc "TUI for tidying macOS Downloads, Trash, and installed apps"
   homepage "https://github.com/hunchulchoi/lazy-janitor"
-  url "https://github.com/hunchulchoi/lazy-janitor/archive/a1e31c6191a8b4c66bb0840b0b298246f6ab9485.tar.gz"
-  version "1.5.0"
-  sha256 "f879786d37d4261daf1d244c4ef8b2c3304f60bee5c53b5ec914b2b679d9cf17"
+  url "https://github.com/hunchulchoi/lazy-janitor/archive/018af366fa7049f183579eca55cd3c813294c8df.tar.gz"
+  version "1.5.1"
+  sha256 "82a9d441a6434619de1c150992e4c84ea7cbf60de4c7864bae56774d03418231"
   license "MIT"
 
   depends_on :macos
@@ -13,6 +13,7 @@ class LazyJanitor < Formula
     libexec.install "lazy_janitor.py"
     (bin/"lazy-janitor").write <<~EOS
       #!/bin/sh
+      case "$LANG" in *UTF-8*|*utf8*) ;; *) export LANG=en_US.UTF-8 ;; esac
       exec "#{Formula["python@3.13"].opt_bin}/python3.13" "#{libexec}/lazy_janitor.py" "$@"
     EOS
     chmod 0755, bin/"lazy-janitor"
