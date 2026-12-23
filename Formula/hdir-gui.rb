@@ -1,8 +1,8 @@
 class HdirGui < Formula
   desc "Mdir-style dual-panel file manager in a window of its own"
   homepage "https://github.com/hunchulchoi/hdir"
-  url "https://github.com/hunchulchoi/hdir/archive/refs/tags/v0.1.11.tar.gz"
-  sha256 "46849bb0f03c85f07d8ee1e182267cbf5c6fe25c48e019092b1feb567f1fff1e"
+  url "https://github.com/hunchulchoi/hdir/archive/refs/tags/v0.1.12.tar.gz"
+  sha256 "dbd819d90138aa9baf1450395164440ecf763485e28aad50b221694fb8c21cbf"
   license "MIT"
 
   depends_on "rust" => :build
@@ -10,9 +10,31 @@ class HdirGui < Formula
 
   def install
     system "cargo", "install", "--bin", "hdir-gui", *std_cargo_args(features: "gui")
+    # The program is installed first: an app that cannot be built must not fail the install.
+    return if quiet_system "scripts/build-app.sh", bin/"hdir-gui", prefix
+
+    opoo "hdir.app could not be built. The program itself is installed: run `hdir-gui` in a terminal."
+  end
+
+  def caveats
+    <<~EOS
+      hdir.app is in #{opt_prefix}. Nothing was written to /Applications.
+
+      Link it (recommended, stays right after upgrades):
+        mkdir -p ~/Applications
+        ln -sf "#{opt_prefix}/hdir.app" ~/Applications/
+
+      Or copy it. A copy is NOT updated by brew upgrade, so repeat after each one:
+        mkdir -p ~/Applications
+        rm -rf ~/Applications/hdir.app
+        cp -R "#{opt_prefix}/hdir.app" ~/Applications/
+
+      If a copied hdir.app is already there, remove it before linking.
+    EOS
   end
 
   test do
     assert_equal "hdir #{version}", shell_output("#{bin}/hdir-gui --version").strip
+    system "/usr/bin/codesign", "--verify", "--strict", prefix/"hdir.app" if (prefix/"hdir.app").exist?
   end
 end
