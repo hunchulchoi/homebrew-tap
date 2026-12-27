@@ -1,8 +1,8 @@
 class Hdir < Formula
   desc "Mdir-style dual-panel TUI file manager"
   homepage "https://github.com/hunchulchoi/hdir"
-  url "https://github.com/hunchulchoi/hdir/archive/refs/tags/v0.1.34.tar.gz"
-  sha256 "85d3eae43ff0ed49613bb643268da2e9d222c6dd0894b5e0d201fb8797e8679a"
+  url "https://github.com/hunchulchoi/hdir/archive/refs/tags/v0.1.35.tar.gz"
+  sha256 "311548d1cfb64694e4e9934b7180c8ed2bc1d82aa4cf8c52010dd8e9d4e890af"
   license "MIT"
 
   depends_on "rust" => :build
