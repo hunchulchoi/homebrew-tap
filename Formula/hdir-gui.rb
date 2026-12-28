@@ -4,13 +4,16 @@ class HdirGui < Formula
   url "https://github.com/hunchulchoi/hdir/archive/refs/tags/v0.1.42.tar.gz"
   sha256 "1c02d4835d4a1fa5d180dd89b2d735f1f964077ba7126be8f9370d137053945a"
   license all_of: ["MIT", "OFL-1.1"] # the program, and the font inside it
+  revision 1
 
   depends_on "rust" => :build
   depends_on :macos
 
   def install
     system "cargo", "install", "--bin", "hdir-gui", *std_cargo_args(features: "gui")
-    pkgshare.install "assets/fonts/OFL.txt" => "D2Coding-OFL.txt"
+    # (a copy: `install` would move it away from the script below, which needs it too)
+    pkgshare.mkpath
+    cp "assets/fonts/OFL.txt", pkgshare/"D2Coding-OFL.txt"
     # The program is installed first: an app that cannot be built must not fail the install.
     return if quiet_system "scripts/build-app.sh", bin/"hdir-gui", prefix
 
