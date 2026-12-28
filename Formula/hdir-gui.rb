@@ -1,8 +1,8 @@
 class HdirGui < Formula
   desc "Mdir-style dual-panel file manager in a window of its own"
   homepage "https://github.com/hunchulchoi/hdir"
-  url "https://github.com/hunchulchoi/hdir/archive/refs/tags/v0.1.46.tar.gz"
-  sha256 "d452698a330085447e8e76de4610819e8befb8c953d2347289c69a8d43c138d3"
+  url "https://github.com/hunchulchoi/hdir/archive/refs/tags/v0.1.47.tar.gz"
+  sha256 "da41e24e0ef55dfff7e57a918fc5c60951b1e125362f579ca0a55b1ac9fd3742"
   license all_of: ["MIT", "OFL-1.1"] # the program, and the font inside it
 
   depends_on "rust" => :build
