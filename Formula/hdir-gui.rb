@@ -1,13 +1,13 @@
 class HdirGui < Formula
   desc "Mdir-style dual-panel file manager in a window of its own"
   homepage "https://github.com/hunchulchoi/hdir"
-  url "https://github.com/hunchulchoi/hdir/archive/refs/tags/v0.1.61.tar.gz"
-  sha256 "c2df67284697490e0014e4ce7af33df0779dbafa509fd98f7a588927c9623f23"
+  url "https://github.com/hunchulchoi/hdir/archive/refs/tags/v0.1.63.tar.gz"
+  sha256 "463e33c50545ba21378b9ab5f17e0729424908ef38adfa5691defbe7ccf0c661"
   license all_of: ["MIT", "OFL-1.1"] # the program, and the font inside it
 
   bottle do
-    root_url "https://github.com/hunchulchoi/hdir/releases/download/v0.1.61"
-    sha256 cellar: "/opt/homebrew/Cellar", arm64_sequoia: "f093063f6d7d49cc882baf65824a9ee3ff15d970f09a563872d76e2358d135b4"
+    root_url "https://github.com/hunchulchoi/hdir/releases/download/v0.1.63"
+    sha256 cellar: "/opt/homebrew/Cellar", arm64_sequoia: "ec9f3dd238b878d323e31cc5e6a1a753f9fe301b4ab8ff02152e3a814de8a41d"
   end
 
   depends_on "rust" => :build
