@@ -1,13 +1,13 @@
 class Hdir < Formula
   desc "Mdir-style dual-panel TUI file manager"
   homepage "https://github.com/hunchulchoi/hdir"
-  url "https://github.com/hunchulchoi/hdir/archive/refs/tags/v0.1.63.tar.gz"
-  sha256 "463e33c50545ba21378b9ab5f17e0729424908ef38adfa5691defbe7ccf0c661"
+  url "https://github.com/hunchulchoi/hdir/archive/refs/tags/v0.1.64.tar.gz"
+  sha256 "4ba62d6f636a3dca84084948301cfcb2f0f2d4ef92c734690ea48e11cb785967"
   license "MIT"
 
   bottle do
-    root_url "https://github.com/hunchulchoi/hdir/releases/download/v0.1.63"
-    sha256 cellar: "/opt/homebrew/Cellar", arm64_sequoia: "610377002cca90d2c9b41a57438479ddf2b4db5baf9e971d0c7dd909fca3d207"
+    root_url "https://github.com/hunchulchoi/hdir/releases/download/v0.1.64"
+    sha256 cellar: "/opt/homebrew/Cellar", arm64_sequoia: "564715b783296222141b6b7288b6b80023f26ceb4b9afa0383cb0bce4515faf0"
   end
 
   depends_on "rust" => :build
